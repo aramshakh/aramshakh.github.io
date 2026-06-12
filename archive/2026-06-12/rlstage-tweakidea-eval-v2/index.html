@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RLStage — TweakIdea Evaluation v2</title>
+  <style>
+    :root{
+      --bg:#0a0f1e;--panel:#121a31;--panel2:#0f1630;--text:#f3f6ff;--muted:#aeb8d8;--line:#2a3662;--accent:#7ba2ff;--good:#59d39b;--warn:#ffc970;--bad:#ff7f88;
+    }
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#09101d,#121d38);color:var(--text);line-height:1.55}
+    .wrap{width:min(1180px,calc(100% - 32px));margin:0 auto;padding:28px 0 64px}
+    .hero,.section,.card{background:rgba(18,26,49,.94);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 60px rgba(0,0,0,.28)}
+    .hero{padding:34px;background:radial-gradient(circle at top right,rgba(123,162,255,.18),transparent 32%),radial-gradient(circle at left bottom,rgba(89,211,155,.10),transparent 25%),rgba(18,26,49,.96)}
+    h1,h2,h3{margin:0 0 12px;line-height:1.14} h1{font-size:clamp(32px,5vw,56px);max-width:960px} h2{font-size:28px} h3{font-size:18px}
+    p{margin:0 0 12px;color:var(--muted)} .lead{font-size:20px;color:#dde6ff;max-width:980px}
+    .eyebrow,.badge{display:inline-block;border-radius:999px;border:1px solid #3a4b86;padding:6px 11px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#ced9ff}
+    .hero .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.pill{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:14px;color:#dde6ff}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:18px}.card{padding:20px}.span3{grid-column:span 3}.span4{grid-column:span 4}.span6{grid-column:span 6}.full{grid-column:1/-1}
+    .section{padding:24px;margin-top:18px}.label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#bbcaf8;margin-bottom:10px;display:inline-block}.score{font-size:34px;font-weight:700;color:#fff;margin-bottom:6px}
+    ul,ol{margin:0;padding-left:20px;color:#dfe7ff} li{margin:8px 0}.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+    table{width:100%;border-collapse:collapse;font-size:14px} th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top} th{color:#c8d5ff;font-weight:600}
+    .quote{padding:20px;border-left:4px solid var(--accent);background:rgba(255,255,255,.02);border-radius:14px}.muted{color:var(--muted)} .small{font-size:14px}
+    code{background:rgba(255,255,255,.05);border:1px solid var(--line);padding:2px 6px;border-radius:8px;color:#fff}
+    @media (max-width:920px){.span3,.span4,.span6{grid-column:1/-1} .hero,.section,.card{border-radius:16px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="eyebrow">TweakIdea Evaluation v2 · RLStage</div>
+    <h1>Promising developer wedge, but not yet a proven startup case</h1>
+    <p class="lead">This version is closer to a proper startup evaluation: it states a wedge, scores the idea across the TweakIdea frame, shows why the score is not GO yet, and separates what looks real from what is still assumption-heavy.</p>
+    <div class="meta">
+      <div class="pill">Wedge: Developers</div>
+      <div class="pill">Weighted score: 3.38 / 5</div>
+      <div class="pill">Potential score: 3.88 / 5</div>
+      <div class="pill">Verdict: PIVOT</div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <div class="card span3"><div class="label">Decision</div><div class="score warn">PIVOT</div><p>Worth validating hard. Not yet strong enough for a confident GO.</p></div>
+    <div class="card span3"><div class="label">What is real</div><div class="score good">Existing spend</div><p>There is already money spent on manual furnished renders.</p></div>
+    <div class="card span3"><div class="label">Main edge</div><div class="score good">Real SKU + fit</div><p>Real catalog furniture and dimension-aware placement look like the most credible differentiator.</p></div>
+    <div class="card span3"><div class="label">Main risk</div><div class="score bad">Buyer proof</div><p>Buyer, budget, and pilot willingness are still not validated.</p></div>
+  </div>
+
+  <section class="section">
+    <h2>1. Idea</h2>
+    <div class="quote">
+      <p><strong>RLStage automates furnished property renders with real catalog furniture, reducing the cost and turnaround time of manual designer-led visualization workflows for developers and property sales teams.</strong></p>
+    </div>
+    <p class="small">This is the right level: not a generic interior-AI product, and not a broad furniture-commerce platform. It is a workflow replacement inside an existing transaction.</p>
+  </section>
+
+  <section class="section">
+    <h2>2. Why this wedge is credible</h2>
+    <ul>
+      <li>Companies already pay humans for the output.</li>
+      <li>The workflow is slow, coordination-heavy, and expensive.</li>
+      <li>Most AI interior tools stop at inspiration and do not solve real purchasable furnishing.</li>
+      <li>The developer use case is narrower and more monetizable than consumer inspiration.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>3. Provisional scorecard</h2>
+    <p class="small">Scoring is assumption-aware and based on the current conversation plus competitor scan. It is still provisional because current workflow economics and buyer validation are incomplete.</p>
+    <table>
+      <thead>
+        <tr><th>Dimension</th><th>Score</th><th>Why</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Pain Intensity</td><td>4</td><td>Manual furnished renders are expensive and annoying enough that replacement is plausible.</td></tr>
+        <tr><td>Willingness to Pay</td><td>3</td><td>There is existing spend, but not yet direct evidence that buyers will switch budgets to this product.</td></tr>
+        <tr><td>Solution Gap</td><td>4</td><td>The gap between inspiration-only AI and manual production is real and commercially meaningful.</td></tr>
+        <tr><td>Founder-Market Fit</td><td>3</td><td>There is not enough founder-market evidence in the current record to score this higher.</td></tr>
+        <tr><td>Urgency</td><td>3</td><td>The workflow looks painful, but it is not yet proven to be top-priority enough to force immediate buying.</td></tr>
+        <tr><td>Frequency</td><td>4</td><td>Developers and sales orgs can need repeated unit variants and repeated sales assets.</td></tr>
+        <tr><td>Market Size</td><td>4</td><td>The wedge is narrow but sits inside a large property-sales and visualization market.</td></tr>
+        <tr><td>Defensibility</td><td>2</td><td>Moat is still weak until data, pipeline quality, partner access, or workflow lock-in become real.</td></tr>
+        <tr><td>Market Growth</td><td>4</td><td>AI-assisted property visualization and commerce-adjacent tooling remain strong growth areas.</td></tr>
+        <tr><td>Scalability</td><td>3</td><td>The model can scale if output quality is stable, but operational complexity may still be high.</td></tr>
+        <tr><td>Clarity of Target Customer</td><td>3</td><td>Developers are chosen, but exact buyer role is still fuzzy.</td></tr>
+        <tr><td>Behavior Change Required</td><td>4</td><td>This replaces an existing spend rather than forcing a brand-new workflow.</td></tr>
+        <tr><td>Mandatory Nature</td><td>2</td><td>Useful and valuable, but not obviously mission-critical yet.</td></tr>
+        <tr><td>Incumbent Indifference</td><td>3</td><td>Some incumbents are broad platforms and may not attack this narrow wedge first, but the space is not empty.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>4. Strongest dimensions</h2>
+    <div class="grid">
+      <div class="card span4"><h3>Solution Gap</h3><p>Current AI tools are usually fake-furniture inspiration tools. Manual production is still the real workflow. That gap is exactly where RLStage sits.</p></div>
+      <div class="card span4"><h3>Pain Intensity</h3><p>Manual furnished renders cost money, take time, and require coordination with designers or visualization vendors.</p></div>
+      <div class="card span4"><h3>Frequency</h3><p>Developers can need multiple units, variations, updates, and sales assets — this is not obviously a one-off edge case.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>5. Weakest dimensions</h2>
+    <div class="grid">
+      <div class="card span4"><h3>Defensibility</h3><p>No strong moat is proven yet. Right now the story is workflow quality, not proprietary lock-in.</p></div>
+      <div class="card span4"><h3>Mandatory Nature</h3><p>The product looks revenue-relevant, but not yet so essential that buyers must adopt it immediately.</p></div>
+      <div class="card span4"><h3>Buyer Clarity</h3><p>The wedge is sharper than before, but the exact buyer and budget owner are still not pinned down enough.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>6. Competitor read</h2>
+    <table>
+      <thead><tr><th>Cluster</th><th>Examples</th><th>Where they are strong</th><th>Where RLStage may win</th></tr></thead>
+      <tbody>
+        <tr><td>Virtual staging / real-estate visuals</td><td>Styldod, roOomy, Apply Design</td><td>Speed, listing visuals, marketing-friendly output</td><td>Real SKU linkage and dimension-aware placement</td></tr>
+        <tr><td>Planning / catalog / commerce</td><td>Homestyler, Cedreo, 3D Cloud, Coohom, Marxent</td><td>Room planning, catalogs, dimensions, broader tooling</td><td>Tighter developer sales-render workflow and simpler wedge</td></tr>
+      </tbody>
+    </table>
+    <p class="small">The likely whitespace is the bridge between developer sales visualization and real catalog-based furnishing.</p>
+  </section>
+
+  <section class="section">
+    <h2>7. Why this is PIVOT, not GO</h2>
+    <ol>
+      <li>The buyer is not validated enough.</li>
+      <li>The current workflow cost and turnaround are still not quantified tightly enough.</li>
+      <li>There is no hard pilot commitment yet.</li>
+      <li>The moat story is weak until the product proves quality, data advantage, or privileged distribution.</li>
+    </ol>
+  </section>
+
+  <section class="section">
+    <h2>8. What would move this to GO</h2>
+    <div class="grid">
+      <div class="card span6">
+        <div class="label">Evidence upgrades</div>
+        <ul>
+          <li>5–10 developer-side interviews with clear buyer mapping</li>
+          <li>Current process cost and turnaround captured from real teams</li>
+          <li>One live pilot on real units or floorplans</li>
+          <li>Strong feedback that output is already sales-usable</li>
+        </ul>
+      </div>
+      <div class="card span6">
+        <div class="label">Potential upside</div>
+        <p><strong>Potential score: 3.88 / 5.</strong> This can move closer to GO if willingness to pay, urgency, buyer clarity, and defensibility all improve through live pilots.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>9. Next steps</h2>
+    <ol>
+      <li><strong>Interview developers, not just adjacent partners.</strong> Pin down who owns the budget and who signs off on render production.</li>
+      <li><strong>Quantify current manual workflow economics.</strong> Cost per render, vendor turnaround, number of revisions, and how often this is needed.</li>
+      <li><strong>Run a semi-manual pilot.</strong> Take real floorplans or units and test whether the output is “good enough for sales.”</li>
+      <li><strong>Refine positioning around workflow replacement.</strong> Lead with faster and cheaper furnished render production, not broad AI-interior language.</li>
+    </ol>
+  </section>
+
+  <section class="section">
+    <h2>10. Method note</h2>
+    <p>This page is intentionally separate from the earlier founder draft. It is closer to the original <code>tweakidea</code> evaluation style: explicit wedge, scorecard, strengths, weaknesses, verdict, and validation tasks. It is still a <strong>provisional evaluation</strong>, not a fully automated 14-agent artifact family.</p>
+    <p class="small">Artifact path: <code>/root/.hermes/tweakidea/runs/20260612-132102/report.html</code></p>
+  </section>
+</div>
+</body>
+</html>
