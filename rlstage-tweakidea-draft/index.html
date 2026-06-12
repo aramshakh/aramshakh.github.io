@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RLStage — TweakIdea Draft Report</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121933;
+      --panel-2: #0f1530;
+      --text: #eef2ff;
+      --muted: #a8b0d3;
+      --line: #28345f;
+      --accent: #7c9cff;
+      --accent-2: #45d6a8;
+      --warn: #ffcc66;
+      --danger: #ff7b7b;
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, #0a0f1d 0%, #111a33 100%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 64px;
+    }
+    .hero, .section, .card, .quote {
+      background: rgba(18, 25, 51, 0.92);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero {
+      padding: 34px;
+      margin-bottom: 22px;
+      background:
+        radial-gradient(circle at top right, rgba(124,156,255,.18), transparent 30%),
+        radial-gradient(circle at left bottom, rgba(69,214,168,.12), transparent 24%),
+        rgba(18,25,51,.95);
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #3a4b86;
+      color: #c9d6ff;
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1, h2, h3 { margin: 0 0 12px; line-height: 1.15; }
+    h1 { font-size: clamp(32px, 5vw, 56px); max-width: 900px; }
+    h2 { font-size: 28px; }
+    h3 { font-size: 18px; }
+    p { margin: 0 0 12px; color: var(--muted); }
+    .lead { font-size: 20px; color: #dce4ff; max-width: 920px; }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid var(--line);
+      color: #dce4ff;
+      font-size: 14px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+      margin: 18px 0 22px;
+    }
+    .card {
+      padding: 20px;
+      min-height: 100%;
+    }
+    .kpi { grid-column: span 3; }
+    .half { grid-column: span 6; }
+    .third { grid-column: span 4; }
+    .full { grid-column: 1 / -1; }
+    .section {
+      padding: 24px;
+      margin-top: 18px;
+    }
+    ul { margin: 0; padding-left: 18px; color: #dbe3ff; }
+    li { margin: 7px 0; }
+    .label {
+      display: inline-block;
+      margin-bottom: 10px;
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #b8c5f9;
+    }
+    .score {
+      font-size: 32px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .good { color: var(--accent-2); }
+    .warn { color: var(--warn); }
+    .bad { color: var(--danger); }
+    .quote {
+      padding: 22px;
+      margin-top: 18px;
+      border-left: 4px solid var(--accent);
+    }
+    .small { font-size: 14px; color: var(--muted); }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .footer {
+      margin-top: 24px;
+      padding: 18px 4px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    code.inline {
+      background: rgba(255,255,255,.05);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 2px 6px;
+      color: #fff;
+    }
+    @media (max-width: 900px) {
+      .kpi, .half, .third { grid-column: 1 / -1; }
+      .two-col { grid-template-columns: 1fr; }
+      .hero, .section, .card, .quote { border-radius: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">TweakIdea Draft Report · RLStage</div>
+      <h1>Replace expensive manual furnished-render workflows for property sales</h1>
+      <p class="lead">RLStage automates furnished property renders with real catalog furniture, aiming to reduce the cost and turnaround time of manual designer-led visualization workflows for developers and property sales teams.</p>
+      <div class="meta">
+        <div class="pill">Chosen wedge: Developers</div>
+        <div class="pill">Status: Draft evaluation</div>
+        <div class="pill">Verdict: PIVOT / GO-VALIDATE</div>
+        <div class="pill">Report time: 2026-06-12 13:12:48 UTC</div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <div class="card kpi">
+        <div class="label">Core wedge</div>
+        <div class="score">Developers</div>
+        <p>Start with property developers and developer-adjacent sales teams rather than broad consumer interior AI.</p>
+      </div>
+      <div class="card kpi">
+        <div class="label">Main pain</div>
+        <div class="score warn">Manual cost</div>
+        <p>Companies already pay humans for furnished renders. The process is slow, coordination-heavy, and expensive.</p>
+      </div>
+      <div class="card kpi">
+        <div class="label">Differentiator</div>
+        <div class="score good">Real SKU + fit</div>
+        <p>Not just pretty AI images: real catalog furniture, purchasable items, and dimension-aware placement.</p>
+      </div>
+      <div class="card kpi">
+        <div class="label">Biggest gap</div>
+        <div class="score bad">Proof</div>
+        <p>No hard proof of demand yet: no pilot commitment, no quantified current cost, no validated buyer.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <h2>1. Idea statement</h2>
+      <div class="two-col">
+        <div class="card">
+          <div class="label">Core description</div>
+          <p><strong>RLStage automates the creation of furnished property renders with real catalog furniture, reducing the cost and turnaround time of manual designer-led visualization workflows.</strong></p>
+          <p class="small">This is not “AI for inspiration.” It is a workflow replacement inside an existing spend category.</p>
+        </div>
+        <div class="card">
+          <div class="label">Narrow wedge</div>
+          <p><strong>For developers and property sales teams, RLStage generates sales-ready furnished renders for units faster and cheaper than manual designer/CGI workflows, while using real purchasable furniture.</strong></p>
+          <p class="small">This keeps the story grounded in an existing workflow and budget line.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>2. PG-style best hypothesis</h2>
+      <div class="quote">
+        <p><strong>Property developers and real-estate sales organizations already pay for manual furnished renders because these assets help sell units. They will adopt a semi-automated alternative if it delivers sales-ready renders with real catalog furniture at meaningfully lower cost and faster turnaround than designers and CGI vendors.</strong></p>
+      </div>
+      <p>This is the strongest current version because it assumes an existing pain, an existing budget, and a “good enough for sales use” threshold rather than a perfect design-grade replacement claim.</p>
+    </section>
+
+    <section class="section">
+      <h2>3. What looks strong already</h2>
+      <div class="grid">
+        <div class="card third">
+          <h3>Existing spend</h3>
+          <ul>
+            <li>People already pay designers or visualization vendors.</li>
+            <li>This means you are not inventing demand from zero.</li>
+          </ul>
+        </div>
+        <div class="card third">
+          <h3>Clear workflow pain</h3>
+          <ul>
+            <li>Manual render production is slow and coordination-heavy.</li>
+            <li>It likely does not scale well across many units or variations.</li>
+          </ul>
+        </div>
+        <div class="card third">
+          <h3>Meaningful product gap</h3>
+          <ul>
+            <li>Most AI interior tools are inspiration-only.</li>
+            <li>Real SKU linkage plus dimension-aware furnishing is a stronger commercial promise.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>4. Draft buyer map</h2>
+      <div class="grid">
+        <div class="card half">
+          <div class="label">Likely buyer / approver</div>
+          <ul>
+            <li>VP / Director of Sales &amp; Marketing</li>
+            <li>Head of Project Marketing</li>
+            <li>Pre-sales / visualization lead</li>
+            <li>Sometimes founder / GM in smaller firms</li>
+          </ul>
+        </div>
+        <div class="card half">
+          <div class="label">Likely user</div>
+          <ul>
+            <li>Marketing team</li>
+            <li>Sales enablement</li>
+            <li>Internal content ops</li>
+            <li>External visualization / design vendors</li>
+          </ul>
+        </div>
+        <div class="card half">
+          <div class="label">Likely budget source</div>
+          <ul>
+            <li>Marketing assets budget</li>
+            <li>Pre-sales visualization budget</li>
+            <li>Outsourced render/design budget</li>
+            <li>Sales collateral budget</li>
+          </ul>
+        </div>
+        <div class="card half">
+          <div class="label">Likely KPI</div>
+          <ul>
+            <li>Lower cost per render</li>
+            <li>Faster turnaround</li>
+            <li>More unit variations produced</li>
+            <li>Faster launch of listings/projects</li>
+            <li>Possible conversion lift later</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>5. Hypotheses</h2>
+      <div class="grid">
+        <div class="card full">
+          <ol>
+            <li><strong>Existing spend hypothesis:</strong> developers and property sales teams already spend money on furnished render production.</li>
+            <li><strong>Replacement hypothesis:</strong> they will switch if a semi-automated workflow is materially faster, cheaper, and good enough for sales use.</li>
+            <li><strong>Real-SKU differentiation hypothesis:</strong> render + real catalog furniture + dimension-aware placement is meaningfully stronger than inspiration-only AI.</li>
+            <li><strong>Workflow pain hypothesis:</strong> the pain is manual coordination, cost, and production delay—not lack of pretty images.</li>
+            <li><strong>Initial GTM hypothesis:</strong> the fastest entry may come through partner-led US real-estate channels even if the pain owner is developer-side.</li>
+            <li><strong>Economic value hypothesis:</strong> the first sales story is cost and speed reduction, not furniture attach-rate uplift.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>6. Critical assumptions</h2>
+      <div class="two-col">
+        <div class="card">
+          <div class="label">High-risk assumptions</div>
+          <ul>
+            <li>Developers buy furnished renders regularly enough to form a repeatable product wedge.</li>
+            <li>The output can be trusted as “sales-ready.”</li>
+            <li>Real SKU + dimension fit matters enough to change buying behavior.</li>
+            <li>There is a real buyer with a clear budget line.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="label">Open questions</div>
+          <ul>
+            <li>Who exactly owns the pain: developer, agency serving developers, or brokerage partner?</li>
+            <li>What is the first pricing model: per render, package, service, or white-label?</li>
+            <li>What minimum quality threshold is enough to replace manual production?</li>
+            <li>Can early pilots be delivered semi-manually without full product automation?</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>7. Competitor map summary</h2>
+      <div class="grid">
+        <div class="card half">
+          <div class="label">Cluster A — virtual staging / real-estate visuals</div>
+          <ul>
+            <li><strong>Styldod</strong> — strong listing/virtual staging angle; not clearly real-SKU or dimension-accurate.</li>
+            <li><strong>roOomy</strong> — real estate visualization adjacency.</li>
+            <li><strong>Apply Design</strong> — AI redesign/staging angle.</li>
+            <li><strong>Virtual Staging AI</strong> — fast photo-based staging.</li>
+          </ul>
+          <p class="small">Strength: speed and marketing usefulness. Weakness: often generic furniture and unclear purchasable catalog path.</p>
+        </div>
+        <div class="card half">
+          <div class="label">Cluster B — planning / catalog / commerce</div>
+          <ul>
+            <li><strong>Homestyler</strong> — business 3D platform with floor planning and product visualization.</li>
+            <li><strong>Cedreo</strong> — floor plan to 3D workflow for builders/remodelers.</li>
+            <li><strong>3D Cloud</strong> — room planner and full-room commerce.</li>
+            <li><strong>Coohom / Marxent / Collov AI</strong> — product/catalog/planning adjacency.</li>
+          </ul>
+          <p class="small">Strength: room planning, catalogs, dimensions, commerce. Weakness: often not tightly packaged for developer sales-render workflow.</p>
+        </div>
+      </div>
+      <div class="card full" style="margin-top:16px;">
+        <div class="label">Likely whitespace</div>
+        <p><strong>Developer sales-ready furnished renders using real catalog furniture with dimension-aware placement.</strong></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>8. Provisional view</h2>
+      <div class="two-col">
+        <div class="card">
+          <div class="label">Strongest likely dimensions</div>
+          <ul>
+            <li><strong>Solution Gap</strong> — gap between inspiration AI and manual production is real.</li>
+            <li><strong>Pain Intensity</strong> — likely strong if current process is expensive and slow.</li>
+            <li><strong>Behavior Change Required</strong> — may be moderate if replacing an existing spend rather than asking users to learn a new category.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="label">Weakest likely dimensions</div>
+          <ul>
+            <li><strong>Clarity of Target Customer</strong> — still soft.</li>
+            <li><strong>Defensibility</strong> — moat not yet proven.</li>
+            <li><strong>Willingness to Pay / Urgency</strong> — not validated yet.</li>
+            <li><strong>Founder-Market Fit</strong> — not enough evidence yet.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="quote">
+        <p><strong>Provisional verdict: PIVOT / GO-VALIDATE.</strong></p>
+        <p class="small">Not “GO build big.” Not “STOP.” The wedge looks real enough to validate, but not yet proven enough to scale confidently.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>9. What proof of demand means here</h2>
+      <div class="grid">
+        <div class="card half">
+          <div class="label">Weak signals</div>
+          <ul>
+            <li>“Sounds interesting.”</li>
+            <li>“Market is big.”</li>
+            <li>“Could be useful.”</li>
+            <li>Warm intro with no next step.</li>
+          </ul>
+        </div>
+        <div class="card half">
+          <div class="label">Strong signals</div>
+          <ul>
+            <li>“Run this on 3 of our units.”</li>
+            <li>They share floorplans / sample catalogs.</li>
+            <li>They define the budget owner.</li>
+            <li>They agree to a pilot or design-partner process.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>10. Next steps</h2>
+      <div class="grid">
+        <div class="card third">
+          <h3>Week 1</h3>
+          <ul>
+            <li>Run 5–10 developer-side interviews.</li>
+            <li>Map current workflow, cost, and turnaround.</li>
+            <li>Confirm buyer / user / approver / budget owner.</li>
+          </ul>
+        </div>
+        <div class="card third">
+          <h3>Week 2</h3>
+          <ul>
+            <li>Design 2–3 pilot offers.</li>
+            <li>Ask for real units, floorplans, and sample data.</li>
+            <li>Test if the output is good enough for sales use.</li>
+          </ul>
+        </div>
+        <div class="card third">
+          <h3>Decision gate</h3>
+          <ul>
+            <li>Does anyone commit to a pilot?</li>
+            <li>Is cost/time reduction meaningful?</li>
+            <li>Do they ask for more units or variants?</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      <p>Artifact path: <code class="inline">/root/.hermes/tweakidea/runs/20260612-131248/report.html</code></p>
+      <p>This report is a founder-grade draft synthesized from the current conversation, early competitor scan, and TweakIdea-style wedge framing. It is not a full scored report yet.</p>
+    </div>
+  </div>
+</body>
+</html>
